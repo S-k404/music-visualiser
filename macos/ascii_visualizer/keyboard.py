@@ -93,8 +93,11 @@ class Keyboard:
             return None
         ch = ms.getwch()
         if ch in ("\x00", "\xe0"):
-            ext = ms.getwch() if ms.kbhit() else ""
-            return WIN_EXT_MAP.get(ext, UNKNOWN)
+            # An arrow or navigation key: its code is the next getwch(). Don't
+            # gate that on kbhit() -- the C runtime holds the code back where
+            # kbhit() doesn't look, so a single press would read as unused and
+            # the code ("P", "M", ...) would surface later as a typed letter.
+            return WIN_EXT_MAP.get(ms.getwch(), UNKNOWN)
         if ch in ("\r", "\n"):
             return "enter"
         if ch == "\x1b":

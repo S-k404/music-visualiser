@@ -10,14 +10,20 @@ from ascii_visualizer.keyboard import Keyboard
 
 
 class _FakeMsvcrt:
+    """Like the real one, kbhit() doesn't see the second half of an extended
+    key once getwch() has returned the first."""
+
     def __init__(self, seq):
         self._items = list(seq)
+        self._held_back = False
 
     def kbhit(self):
-        return bool(self._items)
+        return bool(self._items) and not self._held_back
 
     def getwch(self):
-        return self._items.pop(0)
+        ch = self._items.pop(0)
+        self._held_back = not self._held_back and ch in ("\x00", "\xe0")
+        return ch
 
 
 def test_windows_msvcrt_keyboard_mapping():
