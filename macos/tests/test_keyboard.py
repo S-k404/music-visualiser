@@ -2,11 +2,16 @@
 deterministic and need no real TTY. Bytes are written the way a terminal
 sends them -- all of a sequence at once -- which is exactly the case the
 old `sys.stdin.read(1)` implementation got wrong (every arrow key came
-back as a lone Esc, i.e. "quit")."""
+back as a lone Esc, i.e. "quit").
+
+The pipe tests cover the POSIX reader only. Windows reads keys through
+msvcrt instead (see test_keyboard_win32.py), and its `select()` accepts
+sockets, not pipes."""
 
 from __future__ import annotations
 
 import os
+import sys
 
 import pytest
 
@@ -15,6 +20,8 @@ from ascii_visualizer.keyboard import UNKNOWN, Keyboard
 
 @pytest.fixture
 def pipe():
+    if sys.platform.startswith("win"):
+        pytest.skip("POSIX terminal reader: select() cannot wait on a pipe on Windows")
     r, w = os.pipe()
     yield r, w
     for fd in (r, w):

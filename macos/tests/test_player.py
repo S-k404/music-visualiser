@@ -6,6 +6,7 @@ decode path (covered indirectly, with a stub engine) would need that.
 
 from __future__ import annotations
 
+import os
 from types import SimpleNamespace
 
 from ascii_visualizer.player import REPEAT_MODES, Player, build_playlist
@@ -111,7 +112,7 @@ def test_build_playlist_skips_appledouble_and_other_dotfiles(tmp_path):
 
     playlist = build_playlist(str(tmp_path))
 
-    names = {p.rsplit("/", 1)[-1] for p in playlist}
+    names = {os.path.basename(p) for p in playlist}
     assert names == {"01 Real Track.flac", "02 Another Track.mp3"}
 
 
