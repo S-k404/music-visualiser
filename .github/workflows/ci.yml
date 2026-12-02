@@ -23,6 +23,14 @@ jobs:
       - name: Install ffmpeg (macOS)
         if: runner.os == 'macOS'
         run: brew install ffmpeg
+      # Without ffmpeg the whole of test_pipeline.py is skipped, and the job
+      # still goes green. Running ffmpeg afterwards makes a failed install
+      # fail this step instead of quietly skipping 24 tests.
+      - name: Install ffmpeg (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          choco install ffmpeg --no-progress -y
+          ffmpeg -version
       - name: Install dependencies
         run: pip install -r requirements-dev.txt
       - name: Lint
