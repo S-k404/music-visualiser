@@ -30,7 +30,7 @@
 | **Tags** | Title, artist, album, year, genre and embedded cover art from mp3, m4a/mp4/aac, flac, wav, aiff, ogg, opus, wma |
 | **Lyrics** | Synced `.lrc` with karaoke-style highlighting, including stacked original / romanization / translation layers |
 | **ESP32 build** | Pairs as a Bluetooth A2DP sink and shows a live spectrum plus scrolling track title on an SSD1306 OLED |
-| **CI** | Lints and tests the macOS app and compiles the ESP32 firmware on every push |
+| **CI** | Lints and tests the terminal app on macOS and Windows and compiles the ESP32 firmware on every push |
 <!-- /datasheet:figure -->
 
 ## Quick start
